@@ -1,8 +1,8 @@
 norns-patches: crone-memsize
-branch: crone-memsize @ a5d0f81d
+branch: crone-memsize @ 4a73d4b2
 base: v2.9.4
 restart: sclang
-  a5d0f81d crone: give scsynth 64 MB of real-time memory
+  4a73d4b2 crone: give scsynth 64 MB of real-time memory
 
 diff --git a/sc/core/Crone.sc b/sc/core/Crone.sc
 index 79f07987..39af5278 100644
