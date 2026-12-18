@@ -27,7 +27,7 @@ boots stock: `journalctl -u norns-patches` shows it. The unit is in `/etc`, whic
 
 ```bash
 ./norns-patches.sh status                # -H user@host, default we@norns.local
-./norns-patches.sh apply [name...]       # -n dry run, -r restart norns after
+./norns-patches.sh apply [name...]       # -n dry run, -r reboot the norns after
 ./norns-patches.sh revert [name...]
 ```
 
@@ -41,7 +41,7 @@ onto the new tag, then:
 git commit -am "Rebase patches on vX.Y.Z" && git push
 ```
 
-On the norns: `git -C ~/norns-patches pull`, then reboot (or `-L apply` and SYSTEM > RESTART).
+On the norns: `git -C ~/norns-patches pull`, then reboot.
 
 ## Adding a patch
 

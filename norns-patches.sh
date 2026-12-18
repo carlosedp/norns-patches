@@ -11,7 +11,7 @@
 #   ./norns-patches.sh install-service   on the device: apply at every boot, before norns starts
 #
 # options (before the command): -H user@host (default we@norns.local, or $NORNS_HOST),
-#   -r restart norns after apply/revert, -n dry run (apply/revert only check),
+#   -r reboot the norns after apply/revert, -n dry run (apply/revert only check),
 #   -L local: run on the norns itself, no ssh (the boot service uses it)
 # env: NORNS_REPO, the norns checkout for export (default ../norns)
 #
@@ -85,9 +85,10 @@ device_header() {
 }
 
 restart_norns() {
-	echo "restarting norns (the screen goes dark for a few seconds)"
-	# as SYSTEM > RESTART does (norns.lua); ~/norns/stop.sh fails on units that aren't loaded
-	remote 'sudo systemctl restart norns-sclang.service norns-crone.service norns-matron.service' >/dev/null
+	# a reboot: restarting sclang/crone/matron by hand left crone unable to reach jack (2026-12-18),
+	# and the boot service checks the patches again on the way up
+	echo "rebooting the norns (about a minute)"
+	remote 'sudo systemctl reboot' >/dev/null 2>&1 || true
 }
 
 case $CMD in
@@ -133,7 +134,7 @@ apply | revert)
 	done < <(entries)
 	if [ $changed -eq 1 ]; then
 		if [ $RESTART -eq 1 ]; then restart_norns
-		else echo "restart norns to load the change: SYSTEM > RESTART (or run again with -r)"; fi
+		else echo "reboot the norns to load the change (or run again with -r)"; fi
 	fi
 	exit $failed
 	;;
