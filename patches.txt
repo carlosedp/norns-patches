@@ -1,0 +1,3 @@
+# name            branch (in the norns checkout)   restart
+menu-mods-home    menu-mods-home                   matron
+crone-memsize     crone-memsize                    sclang
