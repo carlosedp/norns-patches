@@ -86,7 +86,8 @@ device_header() {
 
 restart_norns() {
 	echo "restarting norns (the screen goes dark for a few seconds)"
-	remote '~/norns/stop.sh; ~/norns/start.sh' >/dev/null
+	# as SYSTEM > RESTART does (norns.lua); ~/norns/stop.sh fails on units that aren't loaded
+	remote 'sudo systemctl restart norns-sclang.service norns-crone.service norns-matron.service' >/dev/null
 }
 
 case $CMD in
